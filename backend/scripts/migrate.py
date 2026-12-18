@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-migrate.py -- forward-only SQL migrations for the App Base database.
+migrate.py -- forward-only SQL migrations for the Scenario Lab database.
 
 WHY THIS EXISTS
   backend/schema.sql is mounted into postgres' /docker-entrypoint-initdb.d, which
