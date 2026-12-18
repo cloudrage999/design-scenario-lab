@@ -19,7 +19,7 @@ football1 liverpool chelsea arsenal barcelona realmadrid manutd ferrari porsche 
 michael jessica jennifer ashley daniel charlie thomas hunter ranger jordan tigger buster soccer harley
 hello hello1 helloworld hi hey whatever freedom starwars matrix computer internet network server system
 google facebook twitter instagram youtube linkedin microsoft apple windows linux ubuntu debian centos redhat oracle mysql postgres postgresql redis kafka docker
-scenariolab app base market simulator trading trader tosee tehran iran persian farsi
+scenariolab scenario lab market simulator trading trader tosee tehran iran persian farsi
 january february march april may june july august september october november december
 monday tuesday wednesday thursday friday saturday sunday spring summer autumn fall winter
 nothing something anything everything nobody everybody anybody
