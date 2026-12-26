@@ -4,6 +4,11 @@ All notable changes to Scenario Lab. Dates are release dates on `develop`. The f
 
 ## Unreleased
 
+### Added (Scenario Lab)
+- The Scenario Lab tab and engine: versioned scenarios with a reviewed lifecycle (four eyes), safe step types (HTTP and health checks to allow-listed hosts, manual verification, approval checkpoint, wait, checks across steps), an assertion engine with passed / failed / skipped / inconclusive / error / timed out, a durable executor (claims, heartbeats, resume, retries, timeouts, deadline, cancel, concurrency limit, idempotency), dry runs, run and version comparison, HTML / JSON / CSV reports.
+- Secret parameters: no default, given at run time, stored encrypted, never shown or exported in clear.
+- Migration `0500_scenario_lab`; `docs/PRODUCT.md`; screenshots; `testkit/e2e/scenario_*` suites.
+
 ### Security
 - Remote Access connects to the address the access check vetted, never to the name again: SSH terminals, SFTP, jump hosts and VNC / RDP desktops (RDP with certificate checking on excepted, documented). A DNS answer that changes between check and connection can no longer redirect a session. Kept-open SFTP connections are reused only for the same vetted address.
 - An open remote session whose access cannot be checked (database, DNS or Redis not answering) is no longer treated as allowed: it is closed after `revalidation_grace_s` (default 30 s), with audit events for the failure, the recovery or the closing.

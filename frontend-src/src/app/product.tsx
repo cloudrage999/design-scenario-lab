@@ -3,6 +3,8 @@
 import type { ComponentType } from 'react'
 import { FlaskConical, type LucideIcon } from 'lucide-react'
 
+const scnTab = () => import('@/features/scenarios/ScenarioLabTab')
+
 export const PRODUCT = {
   /** Shown in the sidebar, the top bar, the sign-in page and the browser tab. `accent` is the coloured part. */
   name: 'Scenario', accent: 'Lab',
@@ -26,7 +28,9 @@ export interface ProductTab {
 }
 
 /** The product's own tabs, shown after Home in this order. The base has none. */
-export const PRODUCT_TABS: ProductTab[] = []
+export const PRODUCT_TABS: ProductTab[] = [
+  { id: 'scenarios', label: 'Scenario Lab', icon: FlaskConical, letter: 's', load: scnTab, component: 'ScenarioLabTab', wantsActive: true },
+]
 
 /** Optional: the product's own block at the top of Home (its "start here": recent work, favourites, quick actions).
  *  Loaded lazily, like a tab. */
