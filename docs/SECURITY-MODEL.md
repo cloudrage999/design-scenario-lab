@@ -16,7 +16,7 @@ A multi-user web application: Scenario Lab is for designing, running and reporti
 | Asset | Where it lives | Protection |
 |---|---|---|
 | User accounts and password hashes | PostgreSQL | bcrypt hashes, no plaintext; password history of 5 |
-| Two-step sign-in secrets and secret settings entered in the UI | PostgreSQL | Fernet-encrypted with `ENCRYPTION_KEY`; never returned to the browser |
+| Two-step sign-in secrets, secret settings and secret scenario parameters | PostgreSQL | Fernet-encrypted with `ENCRYPTION_KEY`; never returned to the browser |
 | Sessions, one-time tickets, lockout counters | Redis | Random opaque tokens, TTLs, bound to IP |
 | Secrets of the stack (DB, Redis, Grafana passwords, encryption key) | `docker/secrets/`, `.env` on the server | Generated on the server at install, never shipped by default, file mode restricted, `./manage.sh secrets-check` fails if a shipped default is still in use |
 | Backups | `backups/` and any off-server copy | AES-256 encrypted, checksummed and signed; passphrase kept off the server |
