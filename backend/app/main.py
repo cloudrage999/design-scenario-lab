@@ -127,6 +127,8 @@ from workspace import api as _workspace_api, chat as _ws_chat, library as _ws_li
 
 app.include_router(_monitoring_api.router)      # polled by every open Monitoring tab: matched first
 app.include_router(_remote.ws_router)
+from scenarios import api as _scn_api   # the product: Scenario Lab (scenarios/)
+app.include_router(_scn_api.router)
 for _router in (_r_auth.router, _r_admin.router, _r_home.router, _grafana_access.router, _infra_api.router, _remote.router,
                 _remote.admin_router, _workspace_api.router, _ws_library.router, _ws_profile.router, _ws_quota.router, _ws_chat.router):
     app.include_router(_router)
@@ -221,6 +223,14 @@ async def startup():
 
     bg.supervised('audit_cleanup', _periodic_audit_log_cleanup)
     bg.supervised('audit_spool', _audit_spool_replayer)
+    # Scenario Lab: tables created idempotently; a failure only keeps the tab unavailable until it succeeds. The executor
+    # loop claims queued runs (any backend slot may) and resumes the runs of a slot that died.
+    from database import engine as _db_engine
+    from scenarios import wiring as _scn_wiring
+    if not await _scn_wiring.setup(_db_engine, audit_log):
+        bg.supervised('scenarios_retry', lambda: _scn_wiring.retry_until_ready(_db_engine, audit_log))
+    bg.supervised('scenarios_executor', _scn_wiring.executor_loop)
+    bg.supervised('scenarios_retention', _scn_wiring.retention_loop)
 
     # Placement heartbeat: publish this backend's load so sign-in can place new users on the least-loaded live backend.
     import placement as _placement

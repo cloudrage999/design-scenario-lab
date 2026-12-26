@@ -14,6 +14,10 @@ The backend is a FastAPI application. Its machine-readable description is served
 - **Body size**: 1 MB by default in nginx, raised per upload route.
 - **WebSockets**: a browser first asks `POST /api/auth/ws-ticket` (or the remote and terminal ticket routes) for a single-use ticket valid 30 seconds and passes it as `?ticket=`.
 
+## The product's routes
+
+Scenario Lab's routes are under `/api/scenarios/`: `meta`, scenarios (`GET`/`POST /api/scenarios`, `GET`/`PUT /{id}`, `POST /{id}/actions/{action}`, `POST /{id}/duplicate`), versions (`/{id}/versions`, `/{id}/versions/{v}`, `/{id}/versions/compare?a=&b=`), runs (`POST`/`GET /{id}/runs`, `GET /runs/{rid}`, `POST /runs/{rid}/cancel`, `POST /runs/{rid}/steps/{idx}/decide`, `GET /runs/compare?a=&b=`, `GET /runs/{rid}/report?fmt=html|json|csv`) and settings (`GET`/`PUT /settings/current`). They follow the same conventions; who may call what is in [PRODUCT.md](PRODUCT.md#lifecycle).
+
 ## WebSockets
 
 | Path | Purpose |
