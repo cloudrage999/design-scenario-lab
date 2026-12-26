@@ -394,7 +394,7 @@ _STACK_SECRETS = [
     # env name, what it is, used by, how to change it
     ("POSTGRES_PASSWORD", "Database password", "postgres, backends, backup", "./rotate-db-password.sh (changes the role and the secret together)"),
     ("REDIS_PASSWORD", "Redis password", "redis, backends, redis-exporter", "./secretsctl.sh rotate redis_password"),
-    ("ENCRYPTION_KEY", "Encryption key", "backends (encrypts two-step sign-in secrets and secret settings)", "never rotate in place: what it encrypted becomes unreadable. Back it up: ./secretsctl.sh backup <file.enc> (it is also inside every backup set)"),
+    ("ENCRYPTION_KEY", "Encryption key", "backends (encrypts two-step sign-in secrets, secret settings and secret scenario parameters)", "never rotate in place: what it encrypted becomes unreadable. Back it up: ./secretsctl.sh backup <file.enc> (it is also inside every backup set)"),
     ("BACKUP_PASSPHRASE", "Backup passphrase", "backup service (encrypts every backup file; not visible to the backend)", "generated on first start. Keep a copy OFF this server. Changing it only affects NEW backups: keep the old value for the old ones"),
     ("GRAFANA_ADMIN_PASSWORD", "Grafana administrator password", "grafana (not visible to the backend)", "./secretsctl.sh rotate grafana_admin_password"),
 ]

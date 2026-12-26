@@ -48,7 +48,7 @@ Set in `docker/docker-compose.yml` (from `docker/.env`) or, for local developmen
 | `ENVIRONMENT` | `development` | anything else enables the production checks above |
 | `DATABASE_URL` | `postgresql+asyncpg://postgres@postgres:5432/scenariolab_db` | the password is injected from the Docker secret |
 | `REDIS_URL`, `CONTROL_REDIS_URL` | `redis://redis:6379/0`, `redis://redis-ctl:6379/0` | data and control plane |
-| `ENCRYPTION_KEY` | – | Fernet key for two-step sign-in secrets and secret settings (from the Docker secret) |
+| `ENCRYPTION_KEY` | – | Fernet key for two-step sign-in secrets, secret settings and secret scenario parameters (from the Docker secret) |
 | `SESSION_BIND_IP` | `1` | a session only works from the IP it was created from |
 | `SESSION_SINGLE` | `0` | `1`: a new sign-in ends the older sessions of that user |
 | `WS_REQUIRE_TICKET` | `0` | `1`: refuse the older `?token=` WebSocket form |

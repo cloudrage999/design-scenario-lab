@@ -140,7 +140,7 @@ Check: `backup-now` then `backup-verify` succeed with the new passphrase.
 
 ### 6. `ENCRYPTION_KEY` is lost (but the database is fine)
 
-- What `ENCRYPTION_KEY` protected cannot be decrypted: two-step sign-in secrets (those people set up the authenticator app again) and secret settings (enter them again). Users, groups and workspace data are intact.
+- What `ENCRYPTION_KEY` protected cannot be decrypted: two-step sign-in secrets (those people set up the authenticator app again) secret settings and secret scenario parameters (enter them again). Users, groups and workspace data are intact.
 - Restore the key from the encrypted secrets archive (`secretsctl.sh restore`) or from a config archive in a backup set.
 - If no copy exists: generate a new key, then have administrators re-enter the server passwords and keys. Never "fix" this by deleting rows.
 
