@@ -4,6 +4,13 @@ All notable changes to Scenario Lab. Dates are release dates on `develop`. The f
 
 ## Unreleased
 
+### Added
+- GitHub Actions (`.github/`): CI on every push to `main` / `develop` and on pull requests (backend ruff and pytest with Redis; front end typecheck, lint, contrast checks and build; `bash -n` and shellcheck errors on every shell script; a vulnerability report of the Python and npm dependencies), a release workflow for `v*` tags (the same checks, then the source with the built front end and its SHA-256 on a GitHub release), Dependabot, issue templates and a pull request template.
+
+### Fixed
+- `ci/test-frontend.sh` typechecked nothing: `tsc --noEmit` on the root `tsconfig.json`, which only holds project references. It now checks `tsconfig.app.json`.
+- `testkit/env.sh` (and `testkit/e2e/product_suites.sh`) declare their shell, so shellcheck reads them.
+
 ### Added (Scenario Lab)
 - The Scenario Lab tab and engine: versioned scenarios with a reviewed lifecycle (four eyes), safe step types (HTTP and health checks to allow-listed hosts, manual verification, approval checkpoint, wait, checks across steps), an assertion engine with passed / failed / skipped / inconclusive / error / timed out, a durable executor (claims, heartbeats, resume, retries, timeouts, deadline, cancel, concurrency limit, idempotency), dry runs, run and version comparison, HTML / JSON / CSV reports.
 - Secret parameters: no default, given at run time, stored encrypted, never shown or exported in clear.
