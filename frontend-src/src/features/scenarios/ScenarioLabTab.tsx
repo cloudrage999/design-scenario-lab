@@ -1,6 +1,7 @@
 // Scenario Lab: the library of scenarios, the designer, runs (live, with the person's decisions on manual steps), comparison,
 // reports, and the administrators' settings. Starts with its bar like every tab.
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazyLoad } from '@/lib/lazyLoad'
+import { Suspense, useEffect, useMemo, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Ban, CheckCircle2, Copy, Download, FlaskConical, GitCompare, History, Library, Play, Plus, Search, Settings2, ShieldCheck, Workflow, XCircle } from 'lucide-react'
 import { toast } from 'sonner'
@@ -15,7 +16,7 @@ import { useAuthStore } from '@/store/auth'
 import { ACTION_LABEL, FINAL_RUN, TONE, emptyDoc, scn, type RunDetail, type ScnDoc, type ScenarioDetail } from './api'
 import { TYPE_ICON } from './Designer'
 
-const Designer = lazy(() => import('./Designer').then((m) => ({ default: m.Designer })))
+const Designer = lazyLoad(() => import('./Designer').then((m) => ({ default: m.Designer })))
 type Sub = 'library' | 'design' | 'runs' | 'settings'
 const LS = 'scenariolab.selected'
 
